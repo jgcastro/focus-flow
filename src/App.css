@@ -1,38 +1,238 @@
+:root {
+  --bg-color: #fafaf9;
+  --text-color: #2a2d34;
+  --primary-accent: #536dfe;
+  --focus-theme: #ff7043;
+  --break-theme: #26a69a;
+  --white: #ffffff;
+  --light-gray: #cfd8dc;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --error-color: #d32f2f;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", "Segoe UI", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+}
+
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  width: 100%;
   min-height: 100vh;
+  max-width: 600px;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.focus {
+  background-color: var(--focus-theme);
+  color: var(--white);
+}
+
+button:hover {
+  background-color: var(--primary-accent);
+  color: var(--white);
+}
+
+h1,
+h2,
+h3 p {
+  margin: 0 0 1rem 0;
+}
+
+.card {
+  background-color: var(--white);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 5px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-accent);
+  outline: none;
+}
+
+.btn {
+  width: 100%;
+}
+.btn-primary {
+  background-color: var(--primary-accent);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.error-message {
+  color: var(--error-color);
+  margin-top: 1rem;
+}
+
+.app-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-accent);
+  margin: 0;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-logout {
+  background-color: transparent;
+  color: var(--text-color);
+  font-weight: normal;
+  opacity: 0.8;
+  transition: opacity 0.3s ease-in-out;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-logout:hover {
+  opacity: 1;
+}
+
+.timer-card {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.mode-Pomodoro .timer-card {
+  background-color: #fff3e0;
+}
+
+.mode-ShortBreak .timer-card {
+  background-color: #e0f2f1;
+}
+.mode-LongBreak .timer-card {
+  background-color: #e0f2f1;
+}
+
+.mode-buttons {
+  margin-bottom: 1.5rem;
+}
+
+.mode-buttons button {
+  background: none;
+  color: var(--text-color);
+  opacity: 0.7;
+  padding: 0.5rem 1rem;
+}
+
+.mode-buttons button.active {
+  background-color: var(--primary-accent);
+  color: var(--white);
+  opacity: 1;
+}
+
+.timer-display {
+  font-size: 6rem;
+  font-weight: bold;
+  margin: 0 0 1rem 0;
+}
+
+.mode-pomodoro .timer-display {
+  color: var(--focus-theme);
+}
+
+.mode-shortBreak .timer-display {
+  color: var(--break-theme);
+}
+
+.mode-longBreak .timer-display {
+  color: var(--break-theme);
+}
+
+.timer-controls {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.timer-controls button {
+  background: none;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  opacity: 0.9;
+  margin: 0 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.timer-controls button:hover {
+  opacity: 1;
+}
+
+.log-section {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.log-list li {
+  background-color: var(--white);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-task {
+  margin-top: 1rem;
 }
